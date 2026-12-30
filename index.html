@@ -3582,7 +3582,7 @@
       <li><a onclick="scrollToSection('curriculum')">Curriculum</a></li>
       <li><a onclick="scrollToSection('scholarship')">Scholarship</a></li>
       <li><a id="nav-roadmaps" onclick="switchPage('roadmaps')">Roadmaps</a></li>
-      <!-- <li><a id="nav-payment" class="active_pay" onclick="switchPage('payment')">Pay Fees/Enroll</a></li> -->
+      <li><a id="nav-payment" class="active_pay" onclick="switchPage('payment')">Pay Fees/Enroll</a></li>
       <a class="mobile-apply js-apply-link" href="#" target="_blank" rel="noopener noreferrer">
         Apply for RISE →
       </a>
@@ -5546,7 +5546,7 @@
         <div class="pay-layout">
 
           <div class="pay-intro rv">
-            <div class="hero-badge"><span class="badge-dot"></span>COHORT-03 &middot; 2026</div>
+            <div class="hero-badge"><span class="badge-dot"></span>COHORT-04 &middot; 2026</div>
             <h1 class="h2 light" style="font-size:clamp(45px,5.5vw,55px)">
               The <br>
               <span style="color:#37CDFF;">Semiconductor</span><br>
@@ -5561,7 +5561,7 @@
           <div id="pay-gate-card" class="pay-card">
             <div class="pay-title">Access your payment</div>
             <div class="pay-desc" style="margin-bottom:1.5rem">Use the details from your congratulations email.</div>
-            <!-- 
+
             <div style="display:flex;flex-direction:column;gap:1rem">
               <div>
                 <label class="pay-label">Full Name</label>
@@ -5584,8 +5584,8 @@
               <button id="pay-gate-btn" class="pay-btn" style="margin-top:.5rem" onclick="doAccess()">Continue to
                 Payment &rarr;</button>
               <div id="pay-gate-msg" class="pay-msg" style="display:none"></div>
-            </div> -->
-            <div class="pay-title">Payments Closed</div>
+            </div>
+            <!-- <div class="pay-title">Payments Closed</div>
             <div class="pay-desc" style="margin-bottom:1.5rem">
               Payments have been closed.
             </div>
@@ -5594,9 +5594,7 @@
               Participants who have completed enrollment will get details of the
               cohorts on <strong>21th October End of Day</strong>.
             </div>
-
-
-
+ -->
           </div>
 
         </div>
@@ -5889,8 +5887,9 @@
             msg.style.display = 'block';
             return;
           }
-          msg.textContent = 'Coupon applied · ' + res.discountPercent + '% off';
-          msg.style.color = '#2DD4BF';
+          msg.textContent = res.discountPercent >= 100
+            ? 'Grade 1 (100%) scholarship applied · Registration fee: ₹' + res.finalAmount.toLocaleString('en-IN')
+            : 'Coupon applied · ' + res.discountPercent + '% off'; msg.style.color = '#2DD4BF';
           msg.style.display = 'block';
           renderFeeBreakdown(appState.originalFee, res.discountPercent, res.finalAmount);
         })
